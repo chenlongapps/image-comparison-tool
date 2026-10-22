@@ -1,0 +1,31 @@
+# Image Comparison Tool
+
+> A minimal, desktop-focused browser tool for comparing images, animations, and videos side by side. Media is processed locally in the browser without uploading files to a server.
+
+The tool supports static images, GIF, APNG, animated WebP, and videos in any combination. It provides linked or independent zoom and pan, playback and timeline controls, automatic dark mode, and English and Simplified Chinese interfaces.
+
+## Usage notes
+
+- Load media by drag-and-drop, file picker, or clipboard paste (Ctrl+V / Cmd+V).
+- Use the lock button to link both panels or control them independently.
+- Linked playback shares play/pause and seeks by the same percentage of each file's duration, not absolute time. Playback speed, loop counts, and natural endings remain independent.
+- Animations load paused on the first frame. Each animation timeline represents one loop; single-frame animations behave like static images.
+- Clipboard paste preserves animation only when the original file is available. A pasted bitmap is treated as a static image.
+- Animation decoding is limited to 4 million pixels and 4096 pixels per side. Labels display original dimensions; downsampling can reduce fine detail.
+- Reset restores the view and pauses playback at the start. Clear removes both files.
+
+## Application
+
+- [Live application](https://chenlongapps.github.io/image-comparison-tool/): Use the comparison tool on GitHub Pages.
+- [Mirror](https://image-compare.chenlong716.dpdns.org/): Alternative deployment of the application.
+
+## Documentation
+
+- [English README](https://github.com/chenlongapps/image-comparison-tool/blob/main/README.md): Features, controls, limitations, development, and deployment instructions.
+- [Simplified Chinese README](https://github.com/chenlongapps/image-comparison-tool/blob/main/README.zh-CN.md): Chinese-language project documentation.
+- [Source repository](https://github.com/chenlongapps/image-comparison-tool): Next.js, React, and TypeScript source code. Production builds are static exports.
+
+## Optional
+
+- [License](https://github.com/chenlongapps/image-comparison-tool/blob/main/LICENSE): MIT license.
+- [GitHub Pages workflow](https://github.com/chenlongapps/image-comparison-tool/blob/main/.github/workflows/nextjs.yml): Static deployment configuration, including the GitHub Pages base path.
