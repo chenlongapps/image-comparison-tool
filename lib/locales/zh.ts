@@ -20,6 +20,9 @@ export interface Translations {
     reset: string;
     lockView: string;
     unlockView: string;
+    swipeCompare: string;
+    swipeNeedsTwo: string;
+    swipePosition: string;
 
     // 状态消息
     processing: string;
@@ -101,6 +104,10 @@ export const zh: Translations = {
     lockView: '锁定视图（同步移动）',
     unlockView: '解锁视图（独立移动）',
 
+    swipeCompare: '滑动对比',
+    swipeNeedsTwo: '添加两份媒体后可滑动对比',
+    swipePosition: '对比分界线',
+
     // 状态消息
     processing: '正在处理...',
     dropOrClick: '拖放或点击上传图片、动图或视频',
@@ -131,7 +138,7 @@ export const zh: Translations = {
     uploadImages: '1. 上传文件',
     uploadImagesDesc: '拖放图片、GIF、APNG、动画 WebP 或视频到左右两侧，或点击选择文件',
     compareImages: '2. 对比内容',
-    compareImagesDesc: '自动同步缩放和平移；动图和视频可联动播放、暂停，并按各自时长比例定位',
+    compareImagesDesc: '自动同步缩放和平移。添加两份媒体后，点击「滑动对比」并拖动分界线；动图和视频仍可联动播放和定位',
 
     // 帮助 - 交互手势
     gestures: '交互手势',

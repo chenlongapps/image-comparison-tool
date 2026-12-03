@@ -25,6 +25,10 @@ export const en: Translations = {
     lockView: 'Lock View (Sync Move)',
     unlockView: 'Unlock View (Allow Independent Move)',
 
+    swipeCompare: 'Swipe compare',
+    swipeNeedsTwo: 'Add two files to compare with a divider',
+    swipePosition: 'Comparison divider',
+
     // 状态消息
     processing: 'Processing...',
     dropOrClick: 'Drop or click to upload images, animations, or videos',
@@ -55,7 +59,7 @@ export const en: Translations = {
     uploadImages: '1. Upload Files',
     uploadImagesDesc: 'Drop images, GIFs, APNGs, animated WebPs, or videos onto either side, or click to select files',
     compareImages: '2. Compare Media',
-    compareImagesDesc: 'Zoom and pan together; animations and videos share play/pause actions and seek by percentage of their own durations',
+    compareImagesDesc: 'Pan and zoom together. With two files loaded, choose Swipe compare and drag the divider. Animated images and videos can still play and seek together.',
 
     // 帮助 - 交互手势
     gestures: 'Gestures',

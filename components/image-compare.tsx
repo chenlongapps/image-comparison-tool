@@ -15,11 +15,12 @@
 import type React from 'react';
 
 import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
-import { ZoomIn, ZoomOut, RotateCcw, ImageIcon, X, Loader2, Languages, CheckCircle, AlertCircle, HelpCircle, Lock, Unlock, Play, Pause, Volume2, VolumeX } from 'lucide-react';
+import { ZoomIn, ZoomOut, RotateCcw, ImageIcon, X, Loader2, Languages, CheckCircle, AlertCircle, HelpCircle, Lock, Unlock, Play, Pause, Volume2, VolumeX, Columns2 } from 'lucide-react';
 import { useGesture } from '@use-gesture/react';
 import { Button } from '@/components/ui/button';
 import LiquidGlass from '@/components/ui/liquid-glass';
 import { HelpModal } from '@/components/help-modal';
+import { SwipeDivider } from '@/components/swipe-divider';
 import { advanceAnimation, clampTime, frameIndexAtTime, linkedSeekTime, setPlaying, type AnimationMetadata, type PlaybackState } from '@/lib/animation';
 import { AnimationSession } from '@/lib/animation-session';
 import { getMediaDisplayStyles, isSvgFile, type ViewState } from '@/lib/media-display';
@@ -236,6 +237,7 @@ interface MediaPanelProps {
   onTogglePlay?: (side: PanelSide) => void;  // 按侧播放/暂停
   onSeek?: (time: number) => void;           // 按比例同步拖动进度条
   onAnimationError: (error: Error) => void;
+  wipeScale?: number;
 }
 
 /**
@@ -249,7 +251,7 @@ interface MediaPanelProps {
  * - 提供删除按钮
  * - 提供视频播放控制
  */
-function MediaPanel({ media, onUpload, onDelete, viewState, onViewChange, side, label, isLoading, t, activeTouchCountRef, onActivate, dynamicControls, onDynamicControlChange, onTogglePlay, onSeek, onAnimationError }: MediaPanelProps) {
+function MediaPanel({ media, onUpload, onDelete, viewState, onViewChange, side, label, isLoading, t, activeTouchCountRef, onActivate, dynamicControls, onDynamicControlChange, onTogglePlay, onSeek, onAnimationError, wipeScale }: MediaPanelProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -546,7 +548,11 @@ function MediaPanel({ media, onUpload, onDelete, viewState, onViewChange, side, 
     }
   );
 
-  const displayStyles = media ? getMediaDisplayStyles(media, viewState) : null;
+  const wipe = wipeScale !== undefined;
+  const displayStyles = media ? getMediaDisplayStyles(media, viewState, wipeScale) : null;
+  const wipeClip = side === 'left'
+    ? 'inset(0 calc(100% - var(--wipe-position, 50%)) 0 0)'
+    : 'inset(0 0 0 var(--wipe-position, 50%))';
 
   // 遮罩状态做延迟展示与最短展示时长处理，避免短解码任务造成屏幕闪烁。
   const showProcessing = useLoadingVisibility(isLoading || (firstFramePending && media?.type === 'animation'));
@@ -556,6 +562,7 @@ function MediaPanel({ media, onUpload, onDelete, viewState, onViewChange, side, 
       ref={containerRef}
       className={cn(
         'h-full relative overflow-hidden',
+        wipe && 'pointer-events-none',
         media ? 'cursor-grab active:cursor-grabbing' : '',
         isLoading && 'cursor-wait'
       )}
@@ -567,60 +574,70 @@ function MediaPanel({ media, onUpload, onDelete, viewState, onViewChange, side, 
     >
       {media ? (
         <>
-          {/* 媒体显示区域 */}
+          {/* 只裁切媒体和画布手势层；视频控件和文件信息仍独立可见。 */}
           <div
-            className="absolute inset-0 flex items-center justify-center"
-            style={displayStyles?.container}
+            data-media-layer={label}
+            className="pointer-events-auto absolute inset-0 overflow-hidden"
+            style={wipe ? { clipPath: wipeClip } : undefined}
           >
-            {media.type === 'image' ? (
-              <img
-                src={media.src}
-                alt={label}
-                className="max-w-none select-none pointer-events-none"
-                style={displayStyles?.image}
-                draggable={false}
-              />
-            ) : media.type === 'animation' ? (
-              <canvas
-                ref={canvasRef}
-                width={media.animation?.renderWidth}
-                height={media.animation?.renderHeight}
-                style={{ width: media.width, height: media.height }}
-                className="max-w-none select-none pointer-events-none"
-                aria-label={label}
-                role="img"
-              />
-            ) : (
-              <video
-                ref={videoRef}
-                src={media.src}
-                className="max-w-none select-none pointer-events-none"
-                muted={dynamicControls?.isMuted}
-                playsInline
-                onLoadedMetadata={(e) => {
-                  if (onDynamicControlChange) {
-                    onDynamicControlChange({ duration: e.currentTarget.duration });
-                  }
-                }}
-                onTimeUpdate={() => {
-                  if (onDynamicControlChange && videoRef.current) {
-                    onDynamicControlChange({ currentTime: videoRef.current.currentTime });
-                  }
-                }}
-                onEnded={() => {
-                  if (onDynamicControlChange) {
-                    onDynamicControlChange({ isPlaying: false, currentTime: dynamicControlsRef.current?.duration || 0 });
-                  }
-                }}
-              />
-            )}
+            <div
+              className="absolute inset-0 flex items-center justify-center"
+              style={displayStyles?.container}
+            >
+              {media.type === 'image' ? (
+                <img
+                  src={media.src}
+                  alt={label}
+                  className="max-w-none select-none pointer-events-none"
+                  style={displayStyles?.image}
+                  draggable={false}
+                />
+              ) : media.type === 'animation' ? (
+                <canvas
+                  ref={canvasRef}
+                  width={media.animation?.renderWidth}
+                  height={media.animation?.renderHeight}
+                  style={{ width: media.width, height: media.height }}
+                  className="max-w-none select-none pointer-events-none"
+                  aria-label={label}
+                  role="img"
+                />
+              ) : (
+                <video
+                  ref={videoRef}
+                  src={media.src}
+                  className="max-w-none select-none pointer-events-none"
+                  muted={dynamicControls?.isMuted}
+                  playsInline
+                  onLoadedMetadata={(e) => {
+                    if (onDynamicControlChange) {
+                      onDynamicControlChange({ duration: e.currentTarget.duration });
+                    }
+                  }}
+                  onTimeUpdate={() => {
+                    if (onDynamicControlChange && videoRef.current) {
+                      onDynamicControlChange({ currentTime: videoRef.current.currentTime });
+                    }
+                  }}
+                  onEnded={() => {
+                    if (onDynamicControlChange) {
+                      onDynamicControlChange({ isPlaying: false, currentTime: dynamicControlsRef.current?.duration || 0 });
+                    }
+                  }}
+                />
+              )}
+            </div>
+
           </div>
 
           {/* 动态媒体控制栏 */}
           {media.type !== 'image' && dynamicControls && onDynamicControlChange && (
             <div
               data-gesture-blocker="true"
-              className="absolute bottom-12 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2"
+              className={cn(
+                'pointer-events-auto absolute bottom-12 -translate-x-1/2 z-20 flex items-center gap-2',
+                wipe ? (side === 'left' ? 'left-1/4' : 'left-3/4') : 'left-1/2'
+              )}
             >
               <LiquidGlass
                 radius={12}
@@ -641,7 +658,7 @@ function MediaPanel({ media, onUpload, onDelete, viewState, onViewChange, side, 
                   {dynamicControls.isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
                 </Button>
 
-                <div className="flex flex-col w-32 gap-1">
+                <div className={cn('flex flex-col gap-1', wipe ? 'w-[clamp(2rem,12vw,8rem)]' : 'w-32')}>
                   <input
                     data-dynamic-progress="true"
                     data-dynamic-side={side}
@@ -686,14 +703,18 @@ function MediaPanel({ media, onUpload, onDelete, viewState, onViewChange, side, 
           )}
 
           {/* 底部信息栏：同一容器内排布，避免长文件名覆盖分辨率。 */}
-          <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
+          <div className={cn(
+            'pointer-events-none absolute bottom-3 flex items-end justify-between gap-2',
+            !wipe ? 'left-3 right-3' : side === 'left' ? 'left-3 right-[calc(50%+0.375rem)]' : 'left-[calc(50%+0.375rem)] right-3'
+          )}>
             {/* 媒体尺寸信息 */}
             <LiquidGlass
               radius={12}
               frost={0.1}
               containerClassName="shrink-0"
-              className="px-3 py-1.5 text-xs font-mono text-neutral-800 dark:text-white"
+              className={cn('px-3 py-1.5 text-xs font-mono text-neutral-800 dark:text-white', wipe && 'px-2')}
             >
+              {wipe && <span className="mr-1.5 font-semibold">{label}</span>}
               {media.width} × {media.height} {media.type !== 'image' && `(${(dynamicControls?.currentTime ?? 0).toFixed(1)}s / ${(dynamicControls?.duration ?? 0).toFixed(1)}s)`}
             </LiquidGlass>
             {/* 文件名信息 */}
@@ -716,9 +737,9 @@ function MediaPanel({ media, onUpload, onDelete, viewState, onViewChange, side, 
             radius={8}
             frost={0.1}
             containerClassName={cn(
-              'absolute z-20 h-7 w-7',
+              'pointer-events-auto absolute z-20 h-7 w-7',
               // 移动端顶部工具栏会覆盖上方面板，A 面板删除按钮需要避开。
-              label === 'A' ? 'left-3 top-16 md:top-3' : 'right-3 top-3'
+              label === 'A' ? 'left-3 top-16 md:top-3' : wipe ? 'right-3 top-16 md:top-3' : 'right-3 top-3'
             )}
           >
             <Button
@@ -726,6 +747,7 @@ function MediaPanel({ media, onUpload, onDelete, viewState, onViewChange, side, 
               size="icon"
               className="h-full w-full rounded-none bg-transparent border-none shadow-none text-neutral-600 dark:text-white/70 hover:text-neutral-900 dark:hover:text-white hover:bg-white/20 dark:hover:bg-white/10"
               aria-label={t.deleteMedia}
+              data-gesture-blocker="true"
               onClick={onDelete}
             >
               <X className="h-4 w-4" />
@@ -775,6 +797,15 @@ export function ImageCompare() {
   // 左右媒体状态
   const [leftMedia, setLeftMedia] = useState<MediaInfo | null>(null);
   const [rightMedia, setRightMedia] = useState<MediaInfo | null>(null);
+  const [wipeEnabled, setWipeEnabled] = useState(false);
+  const [canvasSize, setCanvasSize] = useState({ width: 0, height: 0 });
+  const canWipe = !!(leftMedia && rightMedia);
+  const wipe = wipeEnabled && canWipe;
+  // 叠放时按同一比例缩放，避免不同尺寸各自铺满造成虚假的细节差异。
+  const wipeScale = wipe && leftMedia && rightMedia && canvasSize.width > 32 && canvasSize.height > 32
+    ? Math.min(1, (canvasSize.width - 32) / Math.max(leftMedia.width, rightMedia.width),
+      (canvasSize.height - 32) / Math.max(leftMedia.height, rightMedia.height))
+    : wipe ? 1 : undefined;
 
   // 动图和视频的控制状态（每侧独立）
   const [leftDynamicControls, setLeftDynamicControls] = useState<DynamicControls | undefined>(undefined);
@@ -967,6 +998,16 @@ export function ImageCompare() {
   }, [isSynced]);
 
   const containerRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!wipe || !containerRef.current) { return; }
+    const canvas = containerRef.current;
+    const update = () => setCanvasSize({ width: canvas.clientWidth, height: canvas.clientHeight });
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(canvas);
+    return () => observer.disconnect();
+  }, [wipe]);
+
   const activeTouchIdsRef = useRef<Set<number>>(new Set());
   const activeTouchCountRef = useRef(0);
 
@@ -1261,6 +1302,7 @@ export function ImageCompare() {
    */
   const handleDeleteMedia = useCallback(
     (side: PanelSide) => {
+      setWipeEnabled(false);
       uploadSequenceRef.current[side] += 1;
       uploadControllerRef.current[side]?.abort();
       uploadControllerRef.current[side] = null;
@@ -1293,6 +1335,7 @@ export function ImageCompare() {
    * 清空所有媒体
    */
   const handleClearAll = useCallback(() => {
+    setWipeEnabled(false);
     uploadSequenceRef.current.left += 1;
     uploadSequenceRef.current.right += 1;
     uploadControllerRef.current.left?.abort();
@@ -1513,6 +1556,20 @@ export function ImageCompare() {
           </div>
         </div>
         <div className="hidden w-px h-4 bg-neutral-400/30 dark:bg-white/20 mx-1 md:block" />
+        <Button
+          variant="ghost"
+          size="sm"
+          className={cn('h-7 shrink-0 rounded-lg px-2 text-xs', wipe ? 'bg-neutral-900/10 text-neutral-900 dark:bg-white/20 dark:text-white' : 'text-neutral-600 dark:text-white/70')}
+          disabled={!canWipe || isLoading}
+          aria-label={t.swipeCompare}
+          aria-pressed={wipe}
+          title={canWipe ? t.swipeCompare : t.swipeNeedsTwo}
+          onClick={() => setWipeEnabled(value => !value)}
+        >
+          <Columns2 className="size-4" aria-hidden="true" />
+          <span className="hidden sm:inline">{t.swipeCompare}</span>
+        </Button>
+        <div className="mx-1 h-4 w-px shrink-0 bg-neutral-400/30 dark:bg-white/20" />
         {/* 缩放比例显示 */}
         <span className="text-xs text-neutral-600 dark:text-white/70 px-2 font-mono">
           {Math.round(leftViewState.scale * 100)}%
@@ -1609,10 +1666,11 @@ export function ImageCompare() {
       </LiquidGlass>
 
       {/* 媒体显示区域 */}
-      <div ref={containerRef} className="relative flex min-h-0 flex-1 flex-col md:flex-row">
+      <div ref={containerRef} className={cn('relative isolate min-h-0 flex-1', wipe ? 'bg-secondary' : 'flex flex-col md:flex-row')}>
         {/* 左侧媒体面板 */}
-        <div className="min-h-0 flex-1 bg-secondary">
+        <div className={wipe ? 'pointer-events-none absolute inset-0' : 'min-h-0 flex-1 bg-secondary'}>
           <MediaPanel
+            wipeScale={wipeScale}
             media={leftMedia}
             onUpload={handleLeftUpload}
             onDelete={handleLeftDelete}
@@ -1632,10 +1690,11 @@ export function ImageCompare() {
           />
         </div>
         {/* 中间分隔线 */}
-        <div className="h-px w-full bg-white/20 backdrop-blur-sm dark:bg-white/10 md:h-auto md:w-px" />
+        {!wipe && <div className="h-px w-full bg-white/20 backdrop-blur-sm dark:bg-white/10 md:h-auto md:w-px" />}
         {/* 右侧媒体面板 */}
-        <div className="min-h-0 flex-1 bg-secondary">
+        <div className={wipe ? 'pointer-events-none absolute inset-0' : 'min-h-0 flex-1 bg-secondary'}>
           <MediaPanel
+            wipeScale={wipeScale}
             media={rightMedia}
             onUpload={handleRightUpload}
             onDelete={handleRightDelete}
@@ -1654,6 +1713,7 @@ export function ImageCompare() {
             onSeek={handleRightSeek}
           />
         </div>
+        {wipe && <SwipeDivider canvasRef={containerRef} label={t.swipePosition} />}
       </div>
 
       {/* Toast 消息提示 */}

@@ -19,6 +19,7 @@
 ## Features
 
 - Compare images, GIF, APNG, animated WebP, and videos in any combination.
+- Side-by-side or swipe comparison with a draggable A/B divider.
 - Linked zoom and pan, with independent views for alignment when unlocked.
 - Playback and timeline controls for animations and videos.
 - Drag-and-drop, file picker, and clipboard paste.
@@ -31,6 +32,7 @@ Drop a file onto each panel, click to select, or paste with `Ctrl+V` / `Cmd+V`.
 
 | Action | Control |
 | --- | --- |
+| Swipe compare | After adding both files, choose Swipe compare. Drag the divider or use the arrow keys while it is focused. |
 | Pan | Drag or two-finger swipe; arrow keys in image-only mode |
 | Zoom | Mouse wheel, pinch, or `+` / `−` buttons (0.1×–10×) |
 | Play / pause | Playback button or `Space` |
