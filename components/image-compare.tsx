@@ -1558,8 +1558,8 @@ export function ImageCompare() {
         <div className="hidden w-px h-4 bg-neutral-400/30 dark:bg-white/20 mx-1 md:block" />
         <Button
           variant="ghost"
-          size="sm"
-          className={cn('h-7 shrink-0 rounded-lg px-2 text-xs', wipe ? 'bg-neutral-900/10 text-neutral-900 dark:bg-white/20 dark:text-white' : 'text-neutral-600 dark:text-white/70')}
+          size="icon"
+          className={cn('h-7 w-7 shrink-0 rounded-lg', wipe ? 'bg-neutral-900/10 text-neutral-900 dark:bg-white/20 dark:text-white' : 'text-neutral-600 dark:text-white/70')}
           disabled={!canWipe || isLoading}
           aria-label={t.swipeCompare}
           aria-pressed={wipe}
@@ -1567,7 +1567,6 @@ export function ImageCompare() {
           onClick={() => setWipeEnabled(value => !value)}
         >
           <Columns2 className="size-4" aria-hidden="true" />
-          <span className="hidden sm:inline">{t.swipeCompare}</span>
         </Button>
         <div className="mx-1 h-4 w-px shrink-0 bg-neutral-400/30 dark:bg-white/20" />
         {/* 缩放比例显示 */}
