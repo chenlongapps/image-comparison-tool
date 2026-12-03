@@ -24,8 +24,8 @@ export function isSvgFile(file: Pick<File, 'type' | 'name'>) {
   return mimeType === 'image/svg+xml' || /\.svg$/i.test(file.name);
 }
 
-export function getMediaDisplayStyles(media: MediaDisplayInfo, viewState: ViewState): MediaDisplayStyles {
-  const displayScale = media.baseScale * viewState.scale;
+export function getMediaDisplayStyles(media: MediaDisplayInfo, viewState: ViewState, baseScale = media.baseScale): MediaDisplayStyles {
+  const displayScale = baseScale * viewState.scale;
   const translation = `translate(${viewState.offsetX}px, ${viewState.offsetY}px)`;
 
   if (media.isSvg) {
