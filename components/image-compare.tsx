@@ -715,7 +715,7 @@ function MediaPanel({ media, onUpload, onDelete, viewState, onViewChange, side, 
           {/* 底部信息栏：同一容器内排布，避免长文件名覆盖分辨率。 */}
           <div className={cn(
             'pointer-events-none absolute bottom-3 flex items-end justify-between gap-2',
-            side === 'right' && 'flex-row-reverse',
+            side === 'right' && (wipe ? 'flex-row-reverse' : 'md:flex-row-reverse'),
             !wipe ? 'left-3 right-3' : side === 'left' ? 'left-3 right-[calc(50%+0.375rem)]' : 'left-[calc(50%+0.375rem)] right-3'
           )}>
             {/* 媒体尺寸信息 */}
@@ -750,7 +750,7 @@ function MediaPanel({ media, onUpload, onDelete, viewState, onViewChange, side, 
             containerClassName={cn(
               'pointer-events-auto absolute z-20 h-7 w-7',
               // 移动端顶部工具栏会覆盖上方面板，A 面板删除按钮需要避开。
-              label === 'A' ? 'left-3 top-16 md:top-3' : wipe ? 'right-3 top-16 md:top-3' : 'right-3 top-3'
+              label === 'A' ? 'left-3 top-16 md:top-3' : wipe ? 'right-3 top-16 md:top-3' : 'left-3 top-3 md:left-auto md:right-3'
             )}
           >
             <Button
