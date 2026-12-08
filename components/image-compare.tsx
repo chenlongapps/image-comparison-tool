@@ -549,6 +549,13 @@ function MediaPanel({ media, onUpload, onDelete, viewState, onViewChange, side, 
   );
 
   const wipe = wipeScale !== undefined;
+  // 不复制已裁切的 A/B 图层；动态素材只在暂停且尺寸可控时作为光学取样源。
+  const sampleBackdrop = !wipe && !isLoading && !!media && (
+    media.type === 'image' || (
+      !firstFramePending && !!dynamicControls?.duration && !dynamicControls.isPlaying &&
+      (media.animation?.renderWidth ?? media.width) * (media.animation?.renderHeight ?? media.height) <= 1_048_576
+    )
+  );
   const displayStyles = media ? getMediaDisplayStyles(media, viewState, wipeScale) : null;
   const wipeClip = side === 'left'
     ? 'inset(0 calc(100% - var(--wipe-position, 50%)) 0 0)'
@@ -586,6 +593,7 @@ function MediaPanel({ media, onUpload, onDelete, viewState, onViewChange, side, 
             >
               {media.type === 'image' ? (
                 <img
+                  data-glisse-backdrop={sampleBackdrop ? '' : undefined}
                   src={media.src}
                   alt={label}
                   className="max-w-none select-none pointer-events-none"
@@ -594,6 +602,7 @@ function MediaPanel({ media, onUpload, onDelete, viewState, onViewChange, side, 
                 />
               ) : media.type === 'animation' ? (
                 <canvas
+                  data-glisse-backdrop={sampleBackdrop ? '' : undefined}
                   ref={canvasRef}
                   width={media.animation?.renderWidth}
                   height={media.animation?.renderHeight}
@@ -604,6 +613,7 @@ function MediaPanel({ media, onUpload, onDelete, viewState, onViewChange, side, 
                 />
               ) : (
                 <video
+                  data-glisse-backdrop={sampleBackdrop ? '' : undefined}
                   ref={videoRef}
                   src={media.src}
                   className="max-w-none select-none pointer-events-none"
@@ -1536,7 +1546,11 @@ export function ImageCompare() {
   const activateRight = useCallback(() => setActivePanel('right'), []);
 
   return (
-    <div className="flex h-dvh flex-col bg-background">
+    <div
+      className="flex h-dvh flex-col bg-background"
+      data-glisse-refraction={leftDynamicControls?.isPlaying || rightDynamicControls?.isPlaying ? 'off' : undefined}
+      data-comparison-playing={leftDynamicControls?.isPlaying || rightDynamicControls?.isPlaying ? '' : undefined}
+    >
       {/* 顶部控制栏 */}
       <LiquidGlass
         radius={16}

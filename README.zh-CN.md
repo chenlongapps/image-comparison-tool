@@ -91,3 +91,5 @@ NEXT_PUBLIC_BASE_PATH=/image-comparison-tool npm run build
 ## 许可证
 
 [MIT](LICENSE)
+
+原有控件保持不变，仅玻璃材质由 Glisse 渲染。并排模式下可采样静态图与小尺寸暂停帧；播放和 A/B 裁切时不做该采样。

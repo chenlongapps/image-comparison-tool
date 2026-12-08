@@ -11,6 +11,7 @@
 import type React from 'react';
 import type { Metadata } from 'next';
 import { I18nProvider } from '@/components/i18n-provider';
+import 'glisse/styles.css';
 import './globals.css';
 
 // 页面元数据配置

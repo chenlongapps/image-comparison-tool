@@ -54,7 +54,7 @@
 - **客户端**：由于使用了钩子和 DOM 事件监听器，大多数交互式组件需要 `'use client';`。
 - **样式**：使用 Tailwind CSS。利用 `@/lib/utils` 中的 `cn()` 工具函数来合并类。
 - **图标**：使用 `lucide-react`。
-- **动画/渐变**：查看 `components/ui/liquid-glass.tsx` 以了解项目的标志性玻璃态效果。
+- **动画/渐变**：玻璃材质由 `components/ui/liquid-glass.tsx` 中的 Glisse `Glass` 提供；保留原有业务控件，不引入另一套折射。
 - **视频同步**：视频对比通过 `ImageCompare.tsx` 中的同步状态和 `useEffect` 挂钩实现。修改时需确保播放状态和进度在两侧保持一致。
 
 ### 国际化（i18n）

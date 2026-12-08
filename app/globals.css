@@ -95,3 +95,14 @@
 .i18n-preparing body {
   opacity: 0;
 }
+
+/* 跟随系统为 Glisse 材质的 light-dark() 变量选择对应颜色。 */
+.comparison-glass-material {
+  color-scheme: light dark;
+}
+
+/* 播放期间优先保留帧率：玻璃保留边缘和 tint，不建立实时采样合成层。 */
+[data-comparison-playing] .comparison-glass-material {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}

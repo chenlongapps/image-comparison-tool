@@ -91,3 +91,5 @@ See the [GitHub Pages workflow](.github/workflows/nextjs.yml) for deployment.
 ## License
 
 [MIT](LICENSE)
+
+The existing controls use Glisse only for their glass surface. Static images and small paused video or animation frames can be sampled in split view; playback and A/B clipping avoid that sampling.
