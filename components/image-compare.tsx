@@ -715,6 +715,7 @@ function MediaPanel({ media, onUpload, onDelete, viewState, onViewChange, side, 
           {/* 底部信息栏：同一容器内排布，避免长文件名覆盖分辨率。 */}
           <div className={cn(
             'pointer-events-none absolute bottom-3 flex items-end justify-between gap-2',
+            side === 'right' && 'flex-row-reverse',
             !wipe ? 'left-3 right-3' : side === 'left' ? 'left-3 right-[calc(50%+0.375rem)]' : 'left-[calc(50%+0.375rem)] right-3'
           )}>
             {/* 媒体尺寸信息 */}
