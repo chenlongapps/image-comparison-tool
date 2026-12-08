@@ -19,6 +19,7 @@ export const en: Translations = {
     // 通用 UI 文本
     imageCompare: 'Media Compare',
     clear: 'Clear',
+    more: 'More actions',
     zoomIn: 'Zoom in',
     zoomOut: 'Zoom out',
     reset: 'Reset',

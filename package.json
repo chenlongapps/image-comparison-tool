@@ -1,6 +1,6 @@
 {
   "name": "image-comparison-tool",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "private": true,
   "scripts": {
     "clean": "rm -rf node_modules .next out public/sw.js public/sw.js.map public/workbox-*.js public/swe-worker-*.js",

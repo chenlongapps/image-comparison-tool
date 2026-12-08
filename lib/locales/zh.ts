@@ -15,6 +15,7 @@ export interface Translations {
     // 通用 UI 文本
     imageCompare: string;
     clear: string;
+    more: string;
     zoomIn: string;
     zoomOut: string;
     reset: string;
@@ -98,6 +99,7 @@ export const zh: Translations = {
     // 通用 UI 文本
     imageCompare: '多媒体对比',
     clear: '清空',
+    more: '更多操作',
     zoomIn: '放大',
     zoomOut: '缩小',
     reset: '重置',

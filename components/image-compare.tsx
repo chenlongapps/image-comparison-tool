@@ -15,7 +15,7 @@
 import type React from 'react';
 
 import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
-import { ZoomIn, ZoomOut, RotateCcw, ImageIcon, X, Loader2, Languages, CheckCircle, AlertCircle, HelpCircle, Lock, Unlock, Play, Pause, Volume2, VolumeX, Columns2 } from 'lucide-react';
+import { ZoomIn, ZoomOut, RotateCcw, ImageIcon, X, Loader2, Languages, CheckCircle, AlertCircle, HelpCircle, Lock, Unlock, Play, Pause, Volume2, VolumeX, Columns2, Ellipsis } from 'lucide-react';
 import { useGesture } from '@use-gesture/react';
 import { Button } from '@/components/ui/button';
 import LiquidGlass from '@/components/ui/liquid-glass';
@@ -831,6 +831,33 @@ export function ImageCompare() {
 
   // 帮助模态框显示状态
   const [showHelp, setShowHelp] = useState(false);
+  const [showMore, setShowMore] = useState(false);
+  const moreButtonRef = useRef<HTMLButtonElement>(null);
+  const moreMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!showMore) { return; }
+    const desktop = window.matchMedia('(min-width: 768px)');
+    const closeOnDesktop = () => { if (desktop.matches) { setShowMore(false); } };
+    const closeOutside = (event: PointerEvent) => {
+      if (event.target instanceof Node && !moreButtonRef.current?.contains(event.target) &&
+          !moreMenuRef.current?.contains(event.target)) { setShowMore(false); }
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setShowMore(false);
+        moreButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('keydown', closeOnEscape);
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside);
+      document.removeEventListener('keydown', closeOnEscape);
+      desktop.removeEventListener('change', closeOnDesktop);
+    };
+  }, [showMore]);
 
   // 同步模式状态
   const [isSynced, setIsSynced] = useState(true);
@@ -1553,11 +1580,12 @@ export function ImageCompare() {
       data-comparison-playing={leftDynamicControls?.isPlaying || rightDynamicControls?.isPlaying ? '' : undefined}
     >
       {/* 顶部控制栏 */}
+      <div className="absolute left-1/2 top-3 z-10 w-max max-w-[calc(100vw-1.5rem)] -translate-x-1/2">
       <LiquidGlass
         radius={16}
         frost={0.1}
-        containerClassName="absolute left-1/2 top-3 z-10 w-max max-w-[calc(100vw-1.5rem)] -translate-x-1/2"
-        className="flex w-max max-w-[calc(100vw-1.5rem)] items-center gap-1 overflow-x-auto px-2 py-1.5 md:max-w-none md:px-3"
+        containerClassName="w-full"
+        className="flex items-center gap-1 px-2 py-1.5 md:px-3"
       >
         {/* 标题 */}
         <div className="hidden items-center min-w-[120px] justify-center px-2 md:flex">
@@ -1645,7 +1673,7 @@ export function ImageCompare() {
         <Button
           variant="ghost"
           size="sm"
-          className="h-7 w-7 rounded-lg px-0 text-xs text-neutral-600 dark:text-white/70 hover:text-neutral-900 dark:hover:text-white hover:bg-white/30 dark:hover:bg-white/20 md:w-auto md:px-3"
+          className="hidden h-7 w-7 rounded-lg px-0 text-xs text-neutral-600 dark:text-white/70 hover:text-neutral-900 dark:hover:text-white hover:bg-white/30 dark:hover:bg-white/20 md:inline-flex md:w-auto md:px-3"
           onClick={handleClearAll}
           disabled={!hasMedia && !isLoading}
           title={t.clear}
@@ -1653,31 +1681,64 @@ export function ImageCompare() {
           <X className="h-3.5 w-3.5 md:hidden" />
           <span className="hidden md:inline">{t.clear}</span>
         </Button>
-        <div className="w-px h-4 bg-neutral-400/30 dark:bg-white/20 mx-1" />
+        <div className="hidden w-px h-4 bg-neutral-400/30 dark:bg-white/20 mx-1 md:block" />
         {/* 语言切换按钮 */}
         <Button
           variant="ghost"
           size="sm"
-          className="h-7 w-7 rounded-lg px-0 text-xs text-neutral-600 dark:text-white/70 hover:text-neutral-900 dark:hover:text-white hover:bg-white/30 dark:hover:bg-white/20 flex items-center gap-1 md:w-auto md:px-3"
+          className="hidden h-7 w-7 rounded-lg px-0 text-xs text-neutral-600 dark:text-white/70 hover:text-neutral-900 dark:hover:text-white hover:bg-white/30 dark:hover:bg-white/20 items-center gap-1 md:inline-flex md:w-auto md:px-3"
           onClick={() => setLocale(locale === 'zh' ? 'en' : 'zh')}
           title={t.switchTo}
         >
           <Languages className="h-3.5 w-3.5" />
           <span className="hidden md:inline">{t.switchTo}</span>
         </Button>
-        <div className="w-px h-4 bg-neutral-400/30 dark:bg-white/20 mx-1" />
+        <div className="hidden w-px h-4 bg-neutral-400/30 dark:bg-white/20 mx-1 md:block" />
         {/* 帮助按钮 */}
         <Button
           variant="ghost"
           size="sm"
-          className="h-7 w-7 rounded-lg px-0 text-xs text-neutral-600 dark:text-white/70 hover:text-neutral-900 dark:hover:text-white hover:bg-white/30 dark:hover:bg-white/20 flex items-center gap-1 md:w-auto md:px-3"
+          className="hidden h-7 w-7 rounded-lg px-0 text-xs text-neutral-600 dark:text-white/70 hover:text-neutral-900 dark:hover:text-white hover:bg-white/30 dark:hover:bg-white/20 items-center gap-1 md:inline-flex md:w-auto md:px-3"
           onClick={handleOpenHelp}
           title={t.help}
         >
           <HelpCircle className="h-3.5 w-3.5" />
           <span className="hidden md:inline">{t.help}</span>
         </Button>
+
+        <Button
+          ref={moreButtonRef}
+          variant="ghost"
+          size="icon"
+          className="h-7 w-7 rounded-lg text-neutral-600 dark:text-white/70 md:hidden"
+          aria-label={t.more}
+          aria-expanded={showMore}
+          aria-controls="mobile-toolbar-more"
+          onClick={() => setShowMore(value => !value)}
+        >
+          <Ellipsis className="h-4 w-4" />
+        </Button>
       </LiquidGlass>
+      {/* 菜单置于玻璃内容层之外，避免被圆角容器裁剪。 */}
+      {showMore && (
+        <div ref={moreMenuRef} id="mobile-toolbar-more" className="absolute right-0 top-full mt-2 w-48 md:hidden">
+          <LiquidGlass radius={16} frost={0.2} className="flex flex-col gap-1 bg-background/80 p-1.5">
+            <Button variant="ghost" className="h-10 justify-start gap-3 px-3"
+              onClick={() => { setShowMore(false); handleClearAll(); }} disabled={!hasMedia && !isLoading}>
+              <X />{t.clear}
+            </Button>
+            <Button variant="ghost" className="h-10 justify-start gap-3 px-3"
+              onClick={() => { setLocale(locale === 'zh' ? 'en' : 'zh'); setShowMore(false); }}>
+              <Languages />{t.language} → {t.switchTo}
+            </Button>
+            <Button variant="ghost" className="h-10 justify-start gap-3 px-3"
+              onClick={() => { setShowMore(false); handleOpenHelp(); }}>
+              <HelpCircle />{t.help}
+            </Button>
+          </LiquidGlass>
+        </div>
+      )}
+      </div>
 
       {/* 媒体显示区域 */}
       <div ref={containerRef} className={cn('relative isolate min-h-0 flex-1', wipe ? 'bg-secondary' : 'flex flex-col md:flex-row')}>
