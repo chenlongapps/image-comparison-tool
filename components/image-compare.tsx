@@ -29,6 +29,17 @@ import { useI18n } from '@/lib/i18n';
 import { useLoadingVisibility } from '@/lib/use-loading-visibility';
 import type { Translations } from '@/lib/locales';
 
+const GITHUB_REPOSITORY = 'https://github.com/chenlongapps/image-comparison-tool';
+
+// GitHub's Octicons mark-github-16, rendered locally to inherit the toolbar color.
+function GitHubMark() {
+  return (
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" className="size-4">
+      <path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656" />
+    </svg>
+  );
+}
+
 /**
  * 媒体信息接口
  */
@@ -1706,6 +1717,18 @@ export function ImageCompare() {
           <span className="hidden md:inline">{t.help}</span>
         </Button>
 
+        <div aria-hidden="true" className="hidden h-4 w-px shrink-0 bg-neutral-400/30 dark:bg-white/20 mx-1 md:block" />
+        <Button
+          asChild
+          variant="ghost"
+          size="icon"
+          className="hidden h-7 w-7 rounded-lg text-neutral-600 dark:text-white/70 hover:text-neutral-900 dark:hover:text-white hover:bg-white/30 dark:hover:bg-white/20 md:inline-flex"
+        >
+          <a href={GITHUB_REPOSITORY} target="_blank" rel="noopener noreferrer" aria-label={t.viewOnGitHub} title={t.viewOnGitHub}>
+            <GitHubMark />
+          </a>
+        </Button>
+
         <Button
           ref={moreButtonRef}
           variant="ghost"
@@ -1734,6 +1757,18 @@ export function ImageCompare() {
             <Button variant="ghost" className="h-10 justify-start gap-3 px-3"
               onClick={() => { setShowMore(false); handleOpenHelp(); }}>
               <HelpCircle />{t.help}
+            </Button>
+            <Button asChild variant="ghost" className="h-10 justify-start gap-3 px-3">
+              <a
+                href={GITHUB_REPOSITORY}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={t.viewOnGitHub}
+                title={t.viewOnGitHub}
+                onClick={() => { setShowMore(false); moreButtonRef.current?.focus(); }}
+              >
+                <GitHubMark />GitHub
+              </a>
             </Button>
           </LiquidGlass>
         </div>

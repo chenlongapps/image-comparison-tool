@@ -51,6 +51,7 @@ export const en: Translations = {
     pasteSuccess: 'Content pasted to {side}',
     // 帮助系统
     help: 'Help',
+    viewOnGitHub: 'View on GitHub',
     helpTitle: 'Media Comparison Tool Guide',
     helpDescription: 'Quick guide to comparing images, animations, and videos',
     versionLabel: 'Version',

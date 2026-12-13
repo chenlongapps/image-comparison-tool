@@ -46,6 +46,7 @@ export interface Translations {
     pasteSuccess: string;
     // 帮助系统
     help: string;
+    viewOnGitHub: string;
     helpTitle: string;
     helpDescription: string;
     versionLabel: string;
@@ -131,6 +132,7 @@ export const zh: Translations = {
     pasteSuccess: '内容已粘贴到 {side}',
     // 帮助系统
     help: '使用说明',
+    viewOnGitHub: '在 GitHub 上查看',
     helpTitle: '多媒体对比工具使用指南',
     helpDescription: '快速了解如何使用此工具进行图片、动图和视频对比',
     versionLabel: '版本',
