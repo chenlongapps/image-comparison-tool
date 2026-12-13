@@ -31,6 +31,8 @@ import type { Translations } from '@/lib/locales';
 
 const GITHUB_REPOSITORY = 'https://github.com/chenlongapps/image-comparison-tool';
 
+const MOBILE_MORE_ITEM_CLASS = 'grid h-10 grid-cols-[1.125rem_minmax(0,1fr)] justify-items-start gap-2.5 px-3 text-left';
+
 // GitHub's Octicons mark-github-16, rendered locally to inherit the toolbar color.
 function GitHubMark() {
   return (
@@ -1733,32 +1735,33 @@ export function ImageCompare() {
           ref={moreButtonRef}
           variant="ghost"
           size="icon"
-          className="h-7 w-7 rounded-lg text-neutral-600 dark:text-white/70 md:hidden"
+          className="h-7 w-7 rounded-lg text-neutral-600 hover:bg-white/30 hover:text-neutral-900 aria-expanded:bg-neutral-900/10 aria-expanded:text-neutral-900 dark:text-white/70 dark:hover:bg-white/20 dark:hover:text-white dark:aria-expanded:bg-white/20 dark:aria-expanded:text-white md:hidden"
           aria-label={t.more}
           aria-expanded={showMore}
           aria-controls="mobile-toolbar-more"
           onClick={() => setShowMore(value => !value)}
         >
-          <Ellipsis className="h-4 w-4" />
+          <Ellipsis aria-hidden="true" className="size-3.5" />
         </Button>
       </LiquidGlass>
       {/* 菜单置于玻璃内容层之外，避免被圆角容器裁剪。 */}
       {showMore && (
         <div ref={moreMenuRef} id="mobile-toolbar-more" className="absolute right-0 top-full mt-2 w-48 md:hidden">
-          <LiquidGlass radius={16} frost={0.2} className="flex flex-col gap-1 bg-background/80 p-1.5">
-            <Button variant="ghost" className="h-10 justify-start gap-3 px-3"
+          <LiquidGlass radius={16} frost={0.2} className="flex flex-col gap-0.5 bg-background/95 p-1.5">
+            <Button variant="ghost" className={MOBILE_MORE_ITEM_CLASS}
               onClick={() => { setShowMore(false); handleClearAll(); }} disabled={!hasMedia && !isLoading}>
-              <X />{t.clear}
+              <X className="size-4 justify-self-center" /><span>{t.clear}</span>
             </Button>
-            <Button variant="ghost" className="h-10 justify-start gap-3 px-3"
+            <Button variant="ghost" className={MOBILE_MORE_ITEM_CLASS}
               onClick={() => { setLocale(locale === 'zh' ? 'en' : 'zh'); setShowMore(false); }}>
-              <Languages />{t.language} → {t.switchTo}
+              <Languages className="size-4 justify-self-center" />
+              <span>{t.language} → {t.switchTo}</span>
             </Button>
-            <Button variant="ghost" className="h-10 justify-start gap-3 px-3"
+            <Button variant="ghost" className={MOBILE_MORE_ITEM_CLASS}
               onClick={() => { setShowMore(false); handleOpenHelp(); }}>
-              <HelpCircle />{t.help}
+              <HelpCircle className="size-4 justify-self-center" /><span>{t.help}</span>
             </Button>
-            <Button asChild variant="ghost" className="h-10 justify-start gap-3 px-3">
+            <Button asChild variant="ghost" className={MOBILE_MORE_ITEM_CLASS}>
               <a
                 href={GITHUB_REPOSITORY}
                 target="_blank"
@@ -1767,7 +1770,7 @@ export function ImageCompare() {
                 title={t.viewOnGitHub}
                 onClick={() => { setShowMore(false); moreButtonRef.current?.focus(); }}
               >
-                <GitHubMark />GitHub
+                <span className="flex size-[1.125rem] items-center justify-center"><GitHubMark /></span><span>GitHub</span>
               </a>
             </Button>
           </LiquidGlass>
