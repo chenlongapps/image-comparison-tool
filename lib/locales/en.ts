@@ -23,6 +23,9 @@ export const en: Translations = {
     zoomIn: 'Zoom in',
     zoomOut: 'Zoom out',
     reset: 'Reset',
+    zoomFit: 'Fit',
+    zoomToActual: 'Show actual pixels at 1:1',
+    zoomToFit: 'Fit to panel',
     lockView: 'Lock View (Sync Move)',
     unlockView: 'Unlock View (Allow Independent Move)',
 
@@ -30,9 +33,19 @@ export const en: Translations = {
     swipeNeedsTwo: 'Add two files to compare with a divider',
     swipePosition: 'Comparison divider',
 
+    // 开场状态（两侧都没有媒体时）
+    openTitle: 'Two images, side by side',
+    openBody: 'Drop two images, animations or videos and they sit side by side. Zoom, pan and playback stay in sync.',
+    openChoose: 'Choose files',
+    openSample: 'Try a sample',
+    openFormats: 'JPG · PNG · GIF · APNG · WebP · SVG · MP4 · WebM · MOV',
+    sampleLoaded: 'Sample loaded — zoom in to see the difference',
+    tooManyFiles: 'Two at a time — using the first two',
+
     // 状态消息
     processing: 'Processing...',
     dropOrClick: 'Drop or click to upload images, animations, or videos',
+    dropSecond: 'Add one more here to compare with {side}',
     loadError: 'Failed to load, please check the file format',
     animationResourceError: 'Browser resources could not decode this animation; the previous media was kept',
     animationDecodeError: 'Could not decode the animation; the previous media was kept',
@@ -52,45 +65,57 @@ export const en: Translations = {
     // 帮助系统
     help: 'Help',
     viewOnGitHub: 'View on GitHub',
-    helpTitle: 'Media Comparison Tool Guide',
-    helpDescription: 'Quick guide to comparing images, animations, and videos',
+    helpTitle: 'How it works',
     versionLabel: 'Version',
 
-    // 帮助 - 开始使用
-    gettingStarted: 'Getting Started',
-    uploadImages: '1. Upload Files',
-    uploadImagesDesc: 'Drop images, GIFs, APNGs, animated WebPs, or videos onto either side, or click to select files',
-    compareImages: '2. Compare Media',
-    compareImagesDesc: 'Pan and zoom together. With two files loaded, choose Swipe compare and drag the divider. Animated images and videos can still play and seek together.',
+    // 帮助 - 顶部示意
+    helpDiagramCaption: 'Zoom in together, then drag the divider to compare the same spot',
+
+    // 帮助 - 放两张文件
+    helpAddTitle: 'Add two files',
+    helpAddDrop: 'Drop them anywhere, or click either side to choose a file.',
+    helpAddPaste: 'Paste fills the empty side, or replaces A when both are full.',
+    helpAddSample: 'None handy? Start with a sample.',
+
+    // 帮助 - 一起看
+    helpCompareTitle: 'Compare',
+    helpCompareLead: 'Both sides sit side by side and share zoom and pan.',
+    helpSwipeDesc: 'Available with two files — drag the divider to compare the same spot.',
+    helpLockName: 'Locked or independent',
+    helpLockDesc: 'Locked by default. Unlock it for an amber icon, then move each side on its own to line them up.',
+    helpResetDesc: 'Back to the fit scale, centred and locked again; animations and videos pause at the start.',
 
     // 帮助 - 交互手势
-    gestures: 'Gestures',
-    dragToPan: 'Drag to Pan',
-    dragToPanDesc: 'Hold and drag on content to move around',
-    pinchToZoom: 'Pinch to Zoom',
-    pinchToZoomDesc: 'Use trackpad or touch screen to zoom with pinch gesture',
-    scrollToZoom: 'Scroll to Zoom',
-    scrollToZoomDesc: 'Use mouse wheel to zoom, centered on cursor position',
-    trackpadPan: 'Trackpad Pan',
-    trackpadPanDesc: 'Use trackpad two-finger swipe to pan the content',
-    alignImagesDesc: 'Click the unlock button in the top bar to move each side independently for alignment',
-    keyboardShortcuts: 'Keyboard Shortcuts',
-    keyboardImageDesc: 'In image mode, use the arrow keys to move any loaded images in sync',
-    keyboardVideoDesc: 'For animations or videos, Left/Right steps by 0.5 seconds, Space plays or pauses, and Reset pauses at the start',
-    keyboardMixedDesc: 'Locked panels share controls; unlocked panels are independent. Each keeps its own speed and can end independently.',
+    helpGesturesTitle: 'Gestures',
+    dragToPan: 'Drag to pan',
+    dragToPanDesc: 'Hold the left button and drag',
+    pinchToZoom: 'Pinch to zoom',
+    pinchToZoomDesc: 'Two fingers on a trackpad or screen',
+    scrollToZoom: 'Scroll to zoom',
+    scrollToZoomDesc: 'Zooms around the cursor',
+    trackpadPan: 'Trackpad pan',
+    trackpadPanDesc: 'Two-finger swipe moves the media',
 
-    // 帮助 - 常见问题
-    faq: 'FAQ',
-    faq1Question: 'How to upload files?',
-    faq1Answer: 'Drop, select, or paste images, animations, and videos. Pasting preserves animation only when the clipboard provides the original animated file.',
-    faq2Question: 'What is the zoom range?',
-    faq2Answer: 'Supports zoom from 0.1x to 10x. You can adjust using +/- buttons, mouse wheel, or pinch gestures.',
-    faq3Question: 'Can I compare animations and videos?',
-    faq3Answer: 'Yes. GIF, APNG, animated WebP, and video are supported. Animations load paused on the first frame, and only multi-frame files get playback controls. Locked panels share play/pause and seek by relative progress.',
-    faq4Question: 'How is my data handled?',
-    faq4Answer: 'All files are processed locally in your browser and never uploaded to any server. Data is automatically cleared when you close the browser.',
+    // 帮助 - 键盘
+    helpKeyboardTitle: 'Keyboard',
+    helpKeyPan: 'Pan images',
+    helpKeySeek: 'Animation or video ±0.5s',
+    helpKeyPlay: 'Play / pause',
+    helpKeySpace: 'Space',
+    helpKeyClose: 'Close this guide',
+
+    // 帮助 - 细节
+    helpDetailsTitle: 'Good to know',
+    helpDetailZoom: 'Zoom runs 0.1x–10x: each +/- step is 1.25×, and the wheel or a pinch is continuous. The toolbar readout counts real pixels — click it to switch between Fit and 1:1.',
+    helpDetailAnimation: 'Animations wait on the first frame; only multi-frame files show playback controls. Locked sides seek by relative progress and keep their own speed.',
+    helpDetailPrivacy: 'Files stay in the browser — nothing is uploaded, and they clear when you close the page.',
 
     // 对话框按钮
     close: 'Close',
-    gotIt: 'Got it'
+    gotIt: 'Got it',
+
+    // 清空确认
+    cancel: 'Cancel',
+    clearConfirmTitle: 'Clear both sides?',
+    clearConfirmBody: 'Both files are removed and you will need to pick them again; animations and videos go back to the start.'
 };

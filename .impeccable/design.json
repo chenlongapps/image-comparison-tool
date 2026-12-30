@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T00:00:00.000Z",
+  "title": "Design System: Media Compare",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "oklch(1 0 0)",
+        "tonalRamp": [
+          "#0a0a0a",
+          "#1c1c1c",
+          "#3a3a3a",
+          "#5e5e5e",
+          "#8f8f8f",
+          "#c2c2c2",
+          "#e8e8e8",
+          "#ffffff"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink",
+        "canonical": "oklch(0.145 0 0)",
+        "tonalRamp": [
+          "#0a0a0a",
+          "#1c1c1c",
+          "#343434",
+          "#565656",
+          "#7d7d7d",
+          "#a8a8a8",
+          "#d4d4d4",
+          "#f5f5f5"
+        ]
+      },
+      "bed": {
+        "role": "neutral",
+        "displayName": "Panel Bed",
+        "canonical": "oklch(0.97 0 0)",
+        "tonalRamp": [
+          "#0f0f0f",
+          "#262626",
+          "#454545",
+          "#6b6b6b",
+          "#909090",
+          "#bcbcbc",
+          "#e9e9e9",
+          "#fbfbfb"
+        ]
+      },
+      "bed-dark": {
+        "role": "neutral",
+        "displayName": "Panel Bed, Dark",
+        "canonical": "oklch(0.269 0 0)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#1c1c1c",
+          "#2c2c2c",
+          "#3f3f3f",
+          "#575757",
+          "#787878",
+          "#a5a5a5",
+          "#dcdcdc"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(0.922 0 0)",
+        "tonalRamp": [
+          "#0d0d0d",
+          "#222222",
+          "#3c3c3c",
+          "#5c5c5c",
+          "#828282",
+          "#adadad",
+          "#dddddd",
+          "#f7f7f7"
+        ]
+      },
+      "quiet": {
+        "role": "neutral",
+        "displayName": "Quiet",
+        "canonical": "oklch(0.556 0 0)",
+        "tonalRamp": [
+          "#0c0c0c",
+          "#1f1f1f",
+          "#383838",
+          "#575757",
+          "#7e7e7e",
+          "#a6a6a6",
+          "#cfcfcf",
+          "#f2f2f2"
+        ]
+      },
+      "quiet-dark": {
+        "role": "neutral",
+        "displayName": "Quiet, Dark",
+        "canonical": "oklch(0.708 0 0)",
+        "tonalRamp": [
+          "#101010",
+          "#242424",
+          "#404040",
+          "#616161",
+          "#8b8b8b",
+          "#b4b4b4",
+          "#dadada",
+          "#fafafa"
+        ]
+      },
+      "focus": {
+        "role": "neutral",
+        "displayName": "Focus Ring",
+        "canonical": "oklch(0.708 0 0)",
+        "tonalRamp": [
+          "#0e0e0e",
+          "#222222",
+          "#3e3e3e",
+          "#5f5f5f",
+          "#8a8a8a",
+          "#b3b3b3",
+          "#dadada",
+          "#fafafa"
+        ]
+      },
+      "unlock": {
+        "role": "tertiary",
+        "displayName": "Unlock Amber",
+        "canonical": "oklch(0.666 0.179 58.318)",
+        "tonalRamp": [
+          "#2a1400",
+          "#4a2600",
+          "#743c00",
+          "#a25500",
+          "#cf7004",
+          "#f2971f",
+          "#ffc46b",
+          "#ffe7bd"
+        ]
+      },
+      "danger": {
+        "role": "secondary",
+        "displayName": "Danger",
+        "canonical": "oklch(0.577 0.245 27.325)",
+        "tonalRamp": [
+          "#3b0004",
+          "#610409",
+          "#8c0d14",
+          "#b81a21",
+          "#e02f33",
+          "#f86a63",
+          "#ffb0a8",
+          "#ffe3df"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The opening question on the empty stage only."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Toolbar name, dialog title, help section headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Help copy and panel hints."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Every quantity: zoom %, dimensions, timecode, version."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Formats, captions, metadata rows."
+      }
+    },
+    "shadows": [
+      {
+        "name": "divider-line",
+        "value": "0 0 1px 1px rgba(0,0,0,0.53)",
+        "purpose": "Wipe divider: keeps a 1px white line visible on any image."
+      },
+      {
+        "name": "handle",
+        "value": "0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1)",
+        "purpose": "Swipe handle only."
+      },
+      {
+        "name": "dialog",
+        "value": "0 25px 50px -12px rgba(0,0,0,0.25)",
+        "purpose": "The help dialog, the only element that truly floats."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-glass",
+        "value": "cubic-bezier(0.25, 0.1, 0.25, 1)",
+        "purpose": "Glisse material transitions."
+      },
+      {
+        "name": "fade-in",
+        "value": "200ms ease-out",
+        "purpose": "Loading overlay, toast, dialog backdrop."
+      },
+      {
+        "name": "slide-from-top",
+        "value": "200ms ease-out",
+        "purpose": "Toast enter."
+      },
+      {
+        "name": "slide-from-bottom",
+        "value": "200ms ease-out",
+        "purpose": "Mobile help sheet enter."
+      },
+      {
+        "name": "zoom-95",
+        "value": "200ms ease-out",
+        "purpose": "Desktop dialog enter."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "md",
+        "value": "768px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid ink action; the only filled button in the product.",
+      "html": "<button class=\"ds-btn-primary\">Choose media</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 20px; border: none; border-radius: 8px; background: oklch(0.145 0 0); color: oklch(1 0 0); font: 500 14px/1 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; cursor: pointer; transition: background-color 150ms ease, box-shadow 150ms ease; } .ds-btn-primary:hover { background: oklch(0.205 0 0 / 0.9); } .ds-btn-primary:active { background: oklch(0.205 0 0); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px oklch(0.708 0 0 / 0.5); } .ds-btn-primary:disabled { opacity: 0.5; pointer-events: none; } @media (prefers-color-scheme: dark) { .ds-btn-primary { background: oklch(0.985 0 0); color: oklch(0.205 0 0); } .ds-btn-primary:hover { background: oklch(0.92 0 0); } }"
+    },
+    {
+      "name": "Ghost Icon Button",
+      "kind": "button",
+      "refersTo": "button-ghost-icon",
+      "description": "28px toolbar control that only appears on hover.",
+      "html": "<button class=\"ds-btn-icon\" aria-label=\"Zoom in\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"M21 21l-4.3-4.3\"/><path d=\"M11 8v6M8 11h6\"/></svg></button>",
+      "css": ".ds-btn-icon { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: none; border-radius: 10px; background: transparent; color: #525252; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; } .ds-btn-icon:hover { background: rgba(255,255,255,0.3); color: #171717; } .ds-btn-icon:active { background: rgba(255,255,255,0.45); } .ds-btn-icon:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(163,163,163,0.5); } .ds-btn-icon:disabled { opacity: 0.5; pointer-events: none; } @media (prefers-color-scheme: dark) { .ds-btn-icon { color: rgba(255,255,255,0.7); } .ds-btn-icon:hover { background: rgba(255,255,255,0.2); color: #fff; } .ds-btn-icon:active { background: rgba(255,255,255,0.28); } }"
+    },
+    {
+      "name": "Glass Toolbar",
+      "kind": "nav",
+      "refersTo": "glass-toolbar",
+      "description": "The single floating control bar; 16px radius, near-zero tint.",
+      "html": "<div class=\"ds-toolbar\"><span class=\"ds-toolbar-title\">Media Compare</span><span class=\"ds-toolbar-sep\"></span><span class=\"ds-toolbar-readout\">100%</span><button class=\"ds-btn-icon\" aria-label=\"Zoom out\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"M21 21l-4.3-4.3\"/><path d=\"M8 11h6\"/></svg></button></div>",
+      "css": ".ds-toolbar { display: inline-flex; align-items: center; gap: 4px; padding: 6px 12px; border-radius: 16px; background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.03)); border: 1px solid rgba(255,255,255,0.45); box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 1px 2px rgba(0,0,0,0.08); backdrop-filter: blur(0.5px) saturate(1.2); -webkit-backdrop-filter: blur(0.5px) saturate(1.2); } .ds-toolbar-title { padding: 0 8px; font: 500 14px/1.4 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #262626; } .ds-toolbar-sep { width: 1px; height: 16px; margin: 0 4px; background: rgba(163,163,163,0.3); } .ds-toolbar-readout { padding: 0 8px; font: 400 12px/1.4 'SF Mono', Monaco, Consolas, monospace; color: #525252; } @media (prefers-color-scheme: dark) { .ds-toolbar { background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(22,22,24,0.18)); border-color: rgba(255,255,255,0.16); box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 1px 2px rgba(0,0,0,0.5); } .ds-toolbar-title { color: #fff; } .ds-toolbar-sep { background: rgba(255,255,255,0.2); } .ds-toolbar-readout { color: rgba(255,255,255,0.7); } } .ds-toolbar .ds-btn-icon { color: #525252; } @media (prefers-color-scheme: dark) { .ds-toolbar .ds-btn-icon { color: rgba(255,255,255,0.7); } }"
+    },
+    {
+      "name": "Glass Metadata Chip",
+      "kind": "chip",
+      "refersTo": "glass-chip",
+      "description": "Dimensions, timecode or filename resting on the media corner.",
+      "html": "<span class=\"ds-chip ds-chip-mono\">1920 × 1080</span><span class=\"ds-chip\">original.jpg</span>",
+      "css": ".ds-chip { display: inline-block; max-width: 100%; padding: 6px 12px; border-radius: 8px; background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.03)); border: 1px solid rgba(255,255,255,0.4); backdrop-filter: blur(0.5px) saturate(1.2); -webkit-backdrop-filter: blur(0.5px) saturate(1.2); font: 400 12px/1.4 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #262626; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-chip-mono { font-family: 'SF Mono', Monaco, Consolas, monospace; } @media (prefers-color-scheme: dark) { .ds-chip { background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(22,22,24,0.18)); border-color: rgba(255,255,255,0.16); color: #fff; } }"
+    },
+    {
+      "name": "Swipe Divider",
+      "kind": "custom",
+      "description": "1px split line with a 44px slider handle that clips the two media layers.",
+      "html": "<div class=\"ds-wipe\"><span class=\"ds-wipe-label\">A</span><span class=\"ds-wipe-label\">B</span><div class=\"ds-wipe-line\"></div><div class=\"ds-wipe-handle\" role=\"slider\" aria-label=\"Compare position\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"50\" tabindex=\"0\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 9l-4 3 4 3M16 9l4 3-4 3\"/></svg></div></div>",
+      "css": ".ds-wipe { position: relative; display: flex; height: 120px; overflow: hidden; border-radius: 12px; background: #e5e5e5; } .ds-wipe-label { flex: 1; display: flex; align-items: center; justify-content: center; font: 500 14px/1 system-ui, sans-serif; color: rgba(115,115,115,0.6); } .ds-wipe-line { position: absolute; inset-block: 0; left: 50%; width: 1px; transform: translateX(-50%); background: #fff; box-shadow: 0 0 1px 1px rgba(0,0,0,0.53); } .ds-wipe-handle { position: absolute; top: 50%; left: 50%; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; transform: translate(-50%, -50%); border-radius: 9999px; background: rgba(23,23,23,0.9); color: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,0.75), 0 4px 6px -1px rgba(0,0,0,0.1); cursor: ew-resize; touch-action: none; } .ds-wipe-handle:focus-visible { outline: 2px solid #38bdf8; outline-offset: 4px; } .ds-wipe-handle:active { background: #171717; }"
+    },
+    {
+      "name": "Keycap",
+      "kind": "custom",
+      "refersTo": "keycap",
+      "description": "Real keycap used in the help sheet; mono so arrows and Esc share width.",
+      "html": "<kbd class=\"ds-keycap\">←</kbd><kbd class=\"ds-keycap\">Esc</kbd>",
+      "css": ".ds-keycap { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 6px; border: 1px solid oklch(0.922 0 0); border-radius: 6px; background: oklch(0.97 0 0 / 0.6); font: 500 11px/1 'SF Mono', Monaco, Consolas, monospace; color: oklch(0.145 0 0); } @media (prefers-color-scheme: dark) { .ds-keycap { border-color: oklch(0.269 0 0); background: oklch(0.269 0 0 / 0.6); color: oklch(0.985 0 0); } }"
+    },
+    {
+      "name": "Empty Panel Target",
+      "kind": "card",
+      "description": "A whole panel as one drop and click target, no dashed box at rest.",
+      "html": "<label class=\"ds-drop\"><svg viewBox=\"0 0 24 24\" width=\"40\" height=\"40\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"M21 15l-5-5L5 21\"/></svg><p class=\"ds-drop-hint\">Drop media, or click to choose</p></label>",
+      "css": ".ds-drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; height: 220px; border-radius: 12px; background: oklch(0.97 0 0); color: oklch(0.556 0 0); cursor: pointer; transition: background-color 150ms ease; } .ds-drop:hover { background: oklch(0.94 0 0); } .ds-drop svg { opacity: 0.4; } .ds-drop-hint { margin: 0; font: 400 14px/1.625 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; text-align: center; } .ds-drop:focus-within { outline: 2px solid oklch(0.708 0 0); outline-offset: 2px; } @media (prefers-color-scheme: dark) { .ds-drop { background: oklch(0.269 0 0); color: oklch(0.708 0 0); } .ds-drop:hover { background: oklch(0.3 0 0); } }"
+    },
+    {
+      "name": "Toast",
+      "kind": "custom",
+      "description": "3-second semantic glass message at the top centre.",
+      "html": "<div class=\"ds-toast ds-toast-success\" role=\"status\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 11.1V12a10 10 0 1 1-5.9-9.1\"/><path d=\"M22 4L12 14l-3-3\"/></svg><span>Sample loaded</span></div>",
+      "css": ".ds-toast { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 280px; padding: 12px 16px; border-radius: 16px; background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.06)); border: 1px solid rgba(255,255,255,0.45); box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 10px 15px -3px rgba(0,0,0,0.1); backdrop-filter: blur(6px) saturate(1.4); -webkit-backdrop-filter: blur(6px) saturate(1.4); font: 500 14px/1.4 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: oklch(0.145 0 0); } .ds-toast-success { color: #15803d; } .ds-toast-error { color: #b91c1c; } @media (prefers-color-scheme: dark) { .ds-toast { background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(22,22,24,0.3)); border-color: rgba(255,255,255,0.16); color: oklch(0.985 0 0); } .ds-toast-success { color: #86efac; } .ds-toast-error { color: #fca5a5; } }"
+    },
+    {
+      "name": "Help Dialog",
+      "kind": "custom",
+      "description": "Centred card on desktop, bottom sheet on mobile; fixed header and footer.",
+      "html": "<div class=\"ds-dialog\" role=\"dialog\" aria-modal=\"true\"><div class=\"ds-dialog-head\"><h2 class=\"ds-dialog-title\">How to use</h2><button class=\"ds-dialog-close\" aria-label=\"Close\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M18 6L6 18M6 6l12 12\"/></svg></button></div><div class=\"ds-dialog-body\"><div class=\"ds-dialog-figure\"><span class=\"ds-figure-label\">A</span><span class=\"ds-figure-label\">B</span><div class=\"ds-figure-line\"></div></div><p class=\"ds-dialog-copy\">Drop two files, then align and judge them on one screen.</p></div><div class=\"ds-dialog-foot\"><span class=\"ds-dialog-meta\">v1.0.7 · GitHub</span><button class=\"ds-btn-primary ds-btn-sm\">Got it</button></div></div>",
+      "css": ".ds-dialog { display: flex; flex-direction: column; width: 100%; max-width: 544px; max-height: 88dvh; overflow: hidden; border: 1px solid oklch(0.922 0 0); border-radius: 16px; background: oklch(1 0 0); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); } .ds-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 24px; border-bottom: 1px solid oklch(0.922 0 0 / 0.7); } .ds-dialog-title { margin: 0; font: 500 15px/1.4 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: oklch(0.145 0 0); } .ds-dialog-close { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: none; border-radius: 10px; background: transparent; color: oklch(0.556 0 0); cursor: pointer; } .ds-dialog-close:hover { background: oklch(0.97 0 0); color: oklch(0.145 0 0); } .ds-dialog-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 20px 24px; } .ds-dialog-figure { position: relative; display: flex; height: 96px; overflow: hidden; border: 1px solid oklch(0.922 0 0 / 0.7); border-radius: 14px; background: oklch(0.97 0 0 / 0.3); } .ds-figure-label { flex: 1; display: flex; align-items: center; justify-content: center; font: 500 14px/1 system-ui, sans-serif; color: oklch(0.556 0 0 / 0.6); } .ds-figure-line { position: absolute; inset-block: 0; left: 50%; width: 1px; transform: translateX(-50%); background: oklch(0.145 0 0 / 0.5); } .ds-dialog-copy { margin: 16px 0 0; font: 400 14px/1.65 system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: oklch(0.556 0 0); } .ds-dialog-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 24px; border-top: 1px solid oklch(0.922 0 0 / 0.7); } .ds-dialog-meta { font: 400 12px/1.5 system-ui, sans-serif; color: oklch(0.556 0 0); } .ds-btn-sm { height: 32px; padding: 0 12px; font-size: 13px; } @media (prefers-color-scheme: dark) { .ds-dialog { border-color: oklch(0.269 0 0); background: oklch(0.145 0 0); } .ds-dialog-head, .ds-dialog-foot, .ds-dialog-figure { border-color: oklch(0.269 0 0 / 0.7); } .ds-dialog-title { color: oklch(0.985 0 0); } .ds-dialog-close { color: oklch(0.708 0 0); } .ds-dialog-close:hover { background: oklch(0.269 0 0); color: #fff; } .ds-dialog-copy, .ds-dialog-meta { color: oklch(0.708 0 0); } .ds-dialog-figure { background: oklch(0.269 0 0 / 0.3); border-color: oklch(0.269 0 0 / 0.7); } .ds-figure-line { background: rgba(255,255,255,0.5); } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Light Table",
+    "overview": "The interface is a light table with two transparencies on it. The media is lit — it is the only thing with brightness, color and detail — and every control is a piece of glass resting at the edge of the frame: readable, cool to the touch, and never in the way. A user arrives mid-workflow, drops two files, and for the next thirty seconds the screen belongs to the pixels. Chrome that draws attention to itself has failed, which is why the toolbar floats at fourteen percent tint and the panels meet at a one-pixel hairline instead of a border, gap or card shadow.\n\nThat neutrality is a measurement stance, not a stylistic blank. The palette is a pure OKLCH neutral ramp — zero chroma from 0.145 to 1.0 — so nothing in the UI tilts the judgement of a color-managed export. The only chromatic event in the entire chrome is amber, and it means exactly one thing: the two views have been unlocked from each other. When a state can be misread as content, it gets a hue; everything else stays grey. Color in the product comes from the user's own files.\n\nAnti-references: colorful SaaS gradients, card-heavy dashboards, onboarding confetti, and decorative illustrations. This tool has one surface, no destinations, and no reason to celebrate a drop.",
+    "keyCharacteristics": [
+      "Single non-scrolling screen; the comparison area is `h-dvh` minus nothing.",
+      "Monochrome OKLCH neutral ramp; amber is the only accent and encodes unlocked independent views.",
+      "Real glass refraction (Glisse) at 3–16% tint, 12–16px radii, no second refraction system.",
+      "Hairlines (1px, white/20) for every separation; shadows are reserved for things that are literally above the page — dialog and toast.",
+      "System font stack for prose, SF Mono for every number: zoom percentage, dimensions, timecode, keycaps.",
+      "Automatic dark mode by `prefers-color-scheme`; both modes ship, neither is \"the real one\"."
+    ],
+    "rules": [
+      {
+        "name": "The One Hue Rule",
+        "body": "Amber is the only accent in the chrome and may only mean \"views are no longer linked.\" A second accent, or amber used for emphasis, breaks the scale's ability to report state.",
+        "section": "colors"
+      },
+      {
+        "name": "The Zero Chroma Rule",
+        "body": "Structural UI colors carry 0 chroma in OKLCH. Tinting the frame tints the judgement.",
+        "section": "colors"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Separation is a 1px line or nothing. No gap-based cards, no inset panels, no border-plus-shadow pairs on the comparison surface.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Glass Never Wins Rule",
+        "body": "Glass tint stays between 3% (clear) and 16% (regular). If the chrome is easier to read than the pixels underneath it, the tint is wrong — not the media.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Inversion Rule",
+        "body": "Dark mode is a true inversion of the neutral ramp, not a dimmed light mode: primary buttons go light, the panel bed goes to `oklch(0.269)`, and glass text flips from `neutral-800` to white at 70% opacity.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep every non-media surface at zero chroma in OKLCH (`oklch(… 0 0)`); tint enters the frame only when the user's file carries it.",
+      "Do reserve amber (`oklch(0.666 0.179 58.318)` / `oklch(0.828 0.189 84.429)`) for the unlocked-views state, and nothing else.",
+      "Do render every number in mono at 12px: `Math.round(scale * 100)%`, `width × height`, `x.xs / y.ys`.",
+      "Do use 1px hairlines for separation and keep radius steps at 6 / 8 / 10 / 12 / 16px.",
+      "Do float controls as glass chips at `frost={0.1}` and keep the media area free of permanent chrome.",
+      "Do keep both themes real: panel bed `oklch(0.97)` light / `oklch(0.269)` dark, primary button inverting from ink to near-white.",
+      "Do keep the drag, click and keyboard paths on one element, so the whole panel is the drop target.",
+      "Do write `motion-safe:` on entry animations and leave them out entirely when reduced motion is requested."
+    ],
+    "donts": [
+      "Don't add a second refraction or blur system; Glisse `Glass` is the only glass, and it is disabled (`backdrop-filter: none`) while media plays to protect frame rate.",
+      "Don't put a radius, border or shadow on the media itself — the image is the object being judged.",
+      "Don't wrap the comparison in cards, gaps, or a scrolling page; the layout is `h-dvh` with a `flex-1` canvas.",
+      "Don't use `bg-background` (paper) as the media bed; transparent media would be judged against the wrong ground.",
+      "Don't introduce a mid-size headline between the 15px title and the `clamp()` display, or a webfont in place of the system stack.",
+      "Don't use accent color, gradients, illustrations or celebratory motion to signal a successful upload; a 3s semantic toast is the whole ceremony.",
+      "Don't let toast copy or labels carry marketing superlatives — voice is plain, direct, instructional.",
+      "Don't add pill-shaped controls; the only circular elements are the 44px swipe handle and icon buttons."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "ac4ba50342d8689b4fef72ead453e33b86d6dff86dcdc941f862ed9f17326bd2"
+  }
+}

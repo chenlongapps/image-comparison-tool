@@ -32,13 +32,17 @@ test('mobile toolbar has no horizontal overflow and keeps low-frequency actions 
   await expect(page.getByRole('img', { name: 'A' })).toBeVisible();
   await more.click();
   await menu.getByRole('button', { name: 'Clear' }).click();
+  // 清空会移除两侧素材，先经过确认框
+  const confirm = page.getByRole('dialog');
+  await expect(confirm).toBeVisible();
+  await confirm.getByRole('button', { name: 'Clear' }).click();
   await expect(page.getByRole('img', { name: 'A' })).toHaveCount(0);
   await more.click();
   await page.mouse.click(10, 300);
   await expect(menu).toHaveCount(0);
   await more.click();
   await menu.getByRole('button', { name: 'Help' }).click();
-  await expect(page.getByText('Media Comparison Tool Guide')).toBeVisible();
+  await expect(page.getByRole('dialog').getByText('How it works')).toBeVisible();
   await page.reload();
   await page.setViewportSize({ width: 1280, height: 800 });
   await expect(more).toBeHidden();

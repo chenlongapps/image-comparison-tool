@@ -7,6 +7,8 @@
 
 /* 浅色模式主题变量 */
 :root {
+  /* 原生滚动条与表单控件跟随主题，避免深色模式下出现浅色系统件。 */
+  color-scheme: light;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -18,7 +20,8 @@
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
+  /* Quiet 提到 0.52：媒体床面（0.97）上的 12–14px 说明文字需要 ≥4.5:1。 */
+  --muted-foreground: oklch(0.52 0 0);
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
@@ -27,10 +30,14 @@
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
   --radius: 0.625rem;
+  /* 播放进度条：轨道与底色 ≥3:1，拇指点出可抓的位置。 */
+  --scrub-track: oklch(0.62 0 0);
+  --scrub-thumb: oklch(0.205 0 0);
 }
 
 /* 暗色模式主题变量 */
 .dark {
+  color-scheme: dark;
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.145 0 0);
@@ -50,6 +57,8 @@
   --border: oklch(0.269 0 0);
   --input: oklch(0.269 0 0);
   --ring: oklch(0.439 0 0);
+  --scrub-track: oklch(1 0 0 / 0.4);
+  --scrub-thumb: oklch(1 0 0);
 }
 
 /* Tailwind 主题配置：字体和颜色映射 */
@@ -105,4 +114,65 @@
 [data-comparison-playing] .comparison-glass-material {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
+}
+
+/* 播放进度条：4px 轨道保留读数感，28px 的控件盒让鼠标与手指都够得着。
+   轨道走 --scrub-track，保证与媒体床面 ≥3:1 的非文本对比。 */
+.media-scrub {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.media-scrub::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 6px; /* 4px 高的胶囊：6px 圆角在浏览器里会收敛成半圆 */
+  background: var(--scrub-track);
+}
+
+.media-scrub::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px; /* 让 12px 拇指落在 4px 轨道中心 */
+  border-radius: 6px; /* 12px 圆形 */
+  background: var(--scrub-thumb);
+}
+
+.media-scrub::-moz-range-track {
+  height: 4px;
+  border-radius: 6px; /* 4px 高的胶囊：6px 圆角在浏览器里会收敛成半圆 */
+  background: var(--scrub-track);
+}
+
+.media-scrub::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 6px; /* 12px 圆形 */
+  background: var(--scrub-thumb);
+}
+
+/* 深色底上的进度条：压在照片上的控制条用同一套白字材质。 */
+.scrub-on-dark {
+  --scrub-track: oklch(1 0 0 / 0.45);
+  --scrub-thumb: oklch(1 0 0);
+}
+
+/* 帮助面板正文底部淡出：只在还能继续滚动时出现，避免看起来被页脚切断。
+   这里用 mask 的 alpha 通道，不引入调色板颜色。 */
+.help-scroll-fade {
+  -webkit-mask-image: linear-gradient(to bottom, oklch(0.145 0 0) calc(100% - 1.75rem), transparent 100%);
+  mask-image: linear-gradient(to bottom, oklch(0.145 0 0) calc(100% - 1.75rem), transparent 100%);
+}
+
+/* 压在照片上的控件：白色内环 + 深色外描边，亮部和暗部都能读出焦点。 */
+.focus-on-media:focus-visible,
+.focus-on-media:has(:focus-visible) {
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 2px oklch(1 0 0 / 0.95), 0 0 0 4px oklch(0.145 0 0 / 0.75);
 }

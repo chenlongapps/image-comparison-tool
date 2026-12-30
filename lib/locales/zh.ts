@@ -19,15 +19,31 @@ export interface Translations {
     zoomIn: string;
     zoomOut: string;
     reset: string;
+    /** 读数按钮：当前按面板适配 */
+    zoomFit: string;
+    /** 读数按钮：切到 1:1 实际像素 */
+    zoomToActual: string;
+    /** 读数按钮：回到适配比例 */
+    zoomToFit: string;
     lockView: string;
     unlockView: string;
     swipeCompare: string;
     swipeNeedsTwo: string;
     swipePosition: string;
 
+    // 开场状态（两侧都没有媒体时）
+    openTitle: string;
+    openBody: string;
+    openChoose: string;
+    openSample: string;
+    openFormats: string;
+    sampleLoaded: string;
+    tooManyFiles: string;
+
     // 状态消息
     processing: string;
     dropOrClick: string;
+    dropSecond: string;
     loadError: string;
     animationResourceError: string;
     animationDecodeError: string;
@@ -48,18 +64,27 @@ export interface Translations {
     help: string;
     viewOnGitHub: string;
     helpTitle: string;
-    helpDescription: string;
     versionLabel: string;
 
-    // 帮助 - 开始使用
-    gettingStarted: string;
-    uploadImages: string;
-    uploadImagesDesc: string;
-    compareImages: string;
-    compareImagesDesc: string;
+    // 帮助 - 顶部示意
+    helpDiagramCaption: string;
+
+    // 帮助 - 放两张文件
+    helpAddTitle: string;
+    helpAddDrop: string;
+    helpAddPaste: string;
+    helpAddSample: string;
+
+    // 帮助 - 一起看
+    helpCompareTitle: string;
+    helpCompareLead: string;
+    helpSwipeDesc: string;
+    helpLockName: string;
+    helpLockDesc: string;
+    helpResetDesc: string;
 
     // 帮助 - 交互手势
-    gestures: string;
+    helpGesturesTitle: string;
     dragToPan: string;
     dragToPanDesc: string;
     pinchToZoom: string;
@@ -68,26 +93,29 @@ export interface Translations {
     scrollToZoomDesc: string;
     trackpadPan: string;
     trackpadPanDesc: string;
-    alignImagesDesc: string;
-    keyboardShortcuts: string;
-    keyboardImageDesc: string;
-    keyboardVideoDesc: string;
-    keyboardMixedDesc: string;
 
-    // 帮助 - 常见问题
-    faq: string;
-    faq1Question: string;
-    faq1Answer: string;
-    faq2Question: string;
-    faq2Answer: string;
-    faq3Question: string;
-    faq3Answer: string;
-    faq4Question: string;
-    faq4Answer: string;
+    // 帮助 - 键盘
+    helpKeyboardTitle: string;
+    helpKeyPan: string;
+    helpKeySeek: string;
+    helpKeyPlay: string;
+    helpKeySpace: string;
+    helpKeyClose: string;
+
+    // 帮助 - 细节
+    helpDetailsTitle: string;
+    helpDetailZoom: string;
+    helpDetailAnimation: string;
+    helpDetailPrivacy: string;
 
     // 对话框按钮
     close: string;
     gotIt: string;
+
+    // 清空确认
+    cancel: string;
+    clearConfirmTitle: string;
+    clearConfirmBody: string;
 }
 
 /**
@@ -104,6 +132,9 @@ export const zh: Translations = {
     zoomIn: '放大',
     zoomOut: '缩小',
     reset: '重置',
+    zoomFit: '适配',
+    zoomToActual: '切换到 1:1 实际像素',
+    zoomToFit: '回到适配比例',
     lockView: '锁定视图（同步移动）',
     unlockView: '解锁视图（独立移动）',
 
@@ -111,9 +142,19 @@ export const zh: Translations = {
     swipeNeedsTwo: '添加两份媒体后可滑动对比',
     swipePosition: '对比分界线',
 
+    // 开场状态（两侧都没有媒体时）
+    openTitle: '两张图，放在一起看',
+    openBody: '拖入两张图片、动图或视频并排显示；缩放、平移和播放保持同步。',
+    openChoose: '选择文件',
+    openSample: '用样本试试',
+    openFormats: 'JPG · PNG · GIF · APNG · WebP · SVG · MP4 · WebM · MOV',
+    sampleLoaded: '样本已载入，放大即可看出差异',
+    tooManyFiles: '一次最多对比两份，已使用前两份',
+
     // 状态消息
     processing: '正在处理...',
     dropOrClick: '拖放或点击上传图片、动图或视频',
+    dropSecond: '再放一张到这里，和 {side} 对比',
     loadError: '加载失败，请检查文件格式',
     animationResourceError: '浏览器资源不足，无法解码此动图；已保留原媒体',
     animationDecodeError: '动图解码失败，已保留原媒体',
@@ -133,45 +174,57 @@ export const zh: Translations = {
     // 帮助系统
     help: '使用说明',
     viewOnGitHub: '在 GitHub 上查看',
-    helpTitle: '多媒体对比工具使用指南',
-    helpDescription: '快速了解如何使用此工具进行图片、动图和视频对比',
+    helpTitle: '使用说明',
     versionLabel: '版本',
 
-    // 帮助 - 开始使用
-    gettingStarted: '开始使用',
-    uploadImages: '1. 上传文件',
-    uploadImagesDesc: '拖放图片、GIF、APNG、动画 WebP 或视频到左右两侧，或点击选择文件',
-    compareImages: '2. 对比内容',
-    compareImagesDesc: '自动同步缩放和平移。添加两份媒体后，点击「滑动对比」并拖动分界线；动图和视频仍可联动播放和定位',
+    // 帮助 - 顶部示意
+    helpDiagramCaption: '放大同一处，拖动分界线看差异',
+
+    // 帮助 - 放两张文件
+    helpAddTitle: '放两张文件',
+    helpAddDrop: '拖到窗口里，或点任意一侧选择文件。',
+    helpAddPaste: '粘贴到空着的一侧；两侧都有时替换 A。',
+    helpAddSample: '没有素材？先点「用样本试试」。',
+
+    // 帮助 - 一起看
+    helpCompareTitle: '一起看',
+    helpCompareLead: '默认左右并排，缩放与平移保持同步。',
+    helpSwipeDesc: '两侧都有文件后可用，拖动分界线对比同一处。',
+    helpLockName: '锁定与独立',
+    helpLockDesc: '默认锁定；解锁后图标转为琥珀色，可单独移动一侧对齐。',
+    helpResetDesc: '回到适配比例、位置居中，并重新锁定；动图与视频停在起点。',
 
     // 帮助 - 交互手势
-    gestures: '交互手势',
+    helpGesturesTitle: '手势',
     dragToPan: '拖拽平移',
-    dragToPanDesc: '在内容上按住鼠标左键拖动，可平移查看不同区域',
+    dragToPanDesc: '按住左键拖动内容，查看不同区域',
     pinchToZoom: '双指缩放',
-    pinchToZoomDesc: '使用触控板或触摸屏进行双指捏合来缩放内容',
-    scrollToZoom: '鼠标滚轮缩放',
-    scrollToZoomDesc: '滚动鼠标滚轮可缩放内容，以光标为中心点',
+    pinchToZoomDesc: '触控板或触摸屏双指捏合',
+    scrollToZoom: '滚轮缩放',
+    scrollToZoomDesc: '以光标为中心连续缩放',
     trackpadPan: '触控板平移',
-    trackpadPanDesc: '使用触控板双指滑动可平移内容',
-    alignImagesDesc: '点击顶部解锁按钮，可独立移动单侧内容进行位置对齐',
-    keyboardShortcuts: '键盘操作',
-    keyboardImageDesc: '图片模式下，可使用方向键同步移动已加载的图片',
-    keyboardVideoDesc: '动图或视频模式下，左右方向键每次调整 0.5 秒，空格键播放或暂停；重置会暂停并回到起点',
-    keyboardMixedDesc: '锁定时操作两侧联动，解锁后各自控制；播放期间保持原速，一侧结束不影响另一侧',
+    trackpadPanDesc: '双指滑动移动内容',
 
-    // 帮助 - 常见问题
-    faq: '常见问题',
-    faq1Question: '如何上传文件？',
-    faq1Answer: '可拖放或选择图片、动图和视频，也可用 Ctrl+V 粘贴。只有剪贴板提供原始动图文件时，动画才会保留。',
-    faq2Question: '缩放范围是多少？',
-    faq2Answer: '支持 0.1x 到 10x 的缩放范围。您可以通过顶部控制栏的 +/− 按钮，鼠标滚轮，或双指捏合来调整。',
-    faq3Question: '支持动图与视频对比吗？',
-    faq3Answer: '支持 GIF、APNG、动画 WebP 和视频。动图加载后停在首帧；只有多帧文件显示播放控件。锁定时播放操作联动，拖动按各自时长的百分比定位。',
-    faq4Question: '数据如何处理？',
-    faq4Answer: '所有文件都只在浏览器本地处理，不会上传到服务器。关闭浏览器后数据会自动清理，保障您的隐私安全。',
+    // 帮助 - 键盘
+    helpKeyboardTitle: '键盘',
+    helpKeyPan: '图片平移',
+    helpKeySeek: '动图或视频 ±0.5 秒',
+    helpKeyPlay: '播放 / 暂停',
+    helpKeySpace: '空格',
+    helpKeyClose: '关闭说明',
+
+    // 帮助 - 细节
+    helpDetailsTitle: '细节',
+    helpDetailZoom: '缩放范围 0.1x–10x：顶栏 +/− 每步 1.25 倍，滚轮或捏合可连续调整。顶栏读数按原始像素计，点击可在「适配」与 1:1 之间切换。',
+    helpDetailAnimation: '动图停在首帧；只有多帧文件显示播放控件。锁定时按各自时长的百分比定位，播放保持原速。',
+    helpDetailPrivacy: '文件只在浏览器本地处理，不上传服务器；关闭页面即清理。',
 
     // 对话框按钮
     close: '关闭',
-    gotIt: '明白了'
+    gotIt: '明白了',
+
+    // 清空确认
+    cancel: '取消',
+    clearConfirmTitle: '清空两侧？',
+    clearConfirmBody: '两侧的文件都会被移除，需要重新选择；动图与视频退回起点。'
 };

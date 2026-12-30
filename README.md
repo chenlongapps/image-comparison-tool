@@ -34,10 +34,10 @@ Drop a file onto each panel, click to select, or paste with `Ctrl+V` / `Cmd+V`.
 | --- | --- |
 | Swipe compare | After adding both files, choose Swipe compare. Drag the divider or use the arrow keys while it is focused. |
 | Pan | Drag or two-finger swipe; arrow keys in image-only mode |
-| Zoom | Mouse wheel, pinch, or `+` / `−` buttons (0.1×–10×) |
+| Zoom | Mouse wheel, pinch, or `+` / `−` buttons (0.1×–10×). The readout counts real pixels; click it to switch between fit and 1:1. |
 | Play / pause | Playback button or `Space` |
 | Seek | Timeline or `←` / `→` in 0.5-second steps |
-| Reset / clear | Reset restores the view and pauses at the start; Clear removes both files |
+| Reset / clear | Reset returns to the fit scale and pauses at the start; Clear asks for confirmation, then removes both files |
 
 Use the lock button to link both panels or control them independently. Linked playback shares play/pause and seeks by the same percentage of each file's duration, not absolute time. Speed, loop counts, and natural endings remain independent.
 

@@ -7,6 +7,10 @@ module.exports = [
       '**/.next/**',          // Next.js 构建缓存
       '**/out/**',            // 输出目录
       '**/dist/**',           // 打包产物
+      '**/next-env.d.ts',     // Next.js 生成的类型引用文件（构建时重写）
+      '**/.agents/**',        // agent skill 安装副本（由 skills-lock.json 还原，不参与本项目）
+      '**/.opencode/**',      // OpenCode skill 安装副本与命令（由 npx impeccable install 还原，不参与本项目）
+      '**/.taste-skill/**',   // agent skill 运行产物
       '**/playwright-report/**', // 浏览器测试报告
       '**/test-results/**',   // 浏览器测试产物
       '**/*.config.js',       // 各类 *.config.js 配置文件

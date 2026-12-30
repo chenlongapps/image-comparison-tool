@@ -53,6 +53,39 @@ coverage/
 playwright-report/
 test-results/
 
+# agent skill 运行产物
+.taste-skill/
+
+# agent skill 安装副本（用 `npx skills install` 从 skills-lock.json 还原）
+.agents/skills/
+
+# impeccable skill 安装副本（用 `npx impeccable@latest install --providers=opencode --scope=project` 还原）
+.opencode/skills/impeccable/
+
+# impeccable 运行产物：临时输出、运行态和本地覆盖。
+# **/ 前缀同时覆盖仓库根目录和嵌套工作区里的 .impeccable。
+# 共享产物保持跟踪：config.json、live/config.json、
+# design.json、design-full.md、surfaces/*.md、critique/ignore.md、audit/ignore.md。
+# impeccable-ignore-start
+**/.impeccable/config.local.json
+**/.impeccable/hook.cache.json
+**/.impeccable/hook.pending.json
+**/.impeccable/*.png
+**/.impeccable/review/
+**/.impeccable/questions/
+**/.impeccable/live/server.json
+**/.impeccable/live/sessions/
+**/.impeccable/live/previews/
+**/.impeccable/live/annotations/
+**/.impeccable/live/cache/
+**/.impeccable/live/manual-edit-apply-transaction.json
+**/.impeccable/live/manual-edit-events.jsonl
+**/.impeccable/live/manual-edit-evidence/
+**/.impeccable/live/pending-manual-edits.json
+**/.impeccable/live/deferred-svelte-component-accepts.json
+**/.impeccable/live/*.png
+# impeccable-ignore-end
+
 # 其他
 *.tsbuildinfo
 next-env.d.ts

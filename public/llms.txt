@@ -12,7 +12,8 @@ The tool supports static images, GIF, APNG, animated WebP, and videos in any com
 - Animations load paused on the first frame. Each animation timeline represents one loop; single-frame animations behave like static images.
 - Clipboard paste preserves animation only when the original file is available. A pasted bitmap is treated as a static image.
 - Animation decoding is limited to 4 million pixels and 4096 pixels per side. Labels display original dimensions; downsampling can reduce fine detail.
-- Reset restores the view and pauses playback at the start. Clear removes both files.
+- Reset returns to the fit scale and pauses playback at the start. Clear asks for confirmation, then removes both files.
+- The toolbar zoom readout counts real pixels; click it to switch between fit and 1:1.
 
 ## Application
 

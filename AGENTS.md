@@ -90,16 +90,32 @@
   - `i18n.ts`：本地化的 Context 和钩子。
   - `utils.ts`：工具函数（例如 `cn`）。
 - `/public`：静态资源和 PWA 清单。
+- `.agents/skills/`：项目级 agent skill 安装副本（如 `design-taste-frontend`），已被 `.gitignore` 忽略；克隆后运行 `npx skills install` 依据 `skills-lock.json` 还原。skill 运行产物写入 `.taste-skill/`（同样忽略）。
+- `.opencode/`：
+  - `commands/impeccable.md`：**已被 git 跟踪**，提供 `/impeccable` 斜杠命令（内部调用 `skill({ name: "impeccable" })`）。
+  - `skills/impeccable/`：impeccable 的安装副本（62 个文件，约 2.2 MB），已被 `.gitignore` 忽略；克隆后运行 `npx impeccable@latest install --providers=opencode --scope=project` 还原，`npx impeccable@latest update` 升级。
+  - 该目录内部路径是硬编码的（`SKILL.md` 引用 `.opencode/skills/impeccable/scripts/impeccable`），**不要移动或改名**。
+
+### 设计与审查 skill
+本仓库装了两个设计类 skill，按职责分工，避免互相抢触发：
+
+- **`design-taste-frontend`**：新建页面、重设计、整体审美方向（art direction）。用于"从零做点什么/换个风格"的场景。
+- **`impeccable`**：对**已有界面**做命令式审查与打磨。常用：`critique`（UX 评审打分）、`audit`（可访问性/性能/响应式，P0–P3 分级）、`polish`、`harden`、`adapt`、`typeset`、`animate`。用 `/impeccable critique components/image-compare.tsx` 这类窄目标效果最好。
+- impeccable 的检测器可独立运行，不消耗模型额度：`npx impeccable@latest detect components app`（退出码 2 表示有 findings，1 表示有目标读不到）。
+- 运行态写在 `.impeccable/`（已在 `.gitignore` 中按官方建议忽略；`config.json`、`design.json`、`surfaces/*.md` 等共享产物保持跟踪）。
+- `PRODUCT.md` / `DESIGN.md` 只在跑过 `/impeccable init` / `/impeccable document` 后才存在，别把它们当成既有文件引用。
+- `/impeccable live` 需要先有正在运行的 dev server，按第 1 节规则不得代用户启动。
 
 ## 5. 安全性与可靠性
 - **密钥**：切勿硬编码 API 密钥或敏感数据。
 - **PWA**：通过 `@ducanh2912/next-pwa` 管理。配置位于 `next.config.js` 中。
+- **impeccable 引擎**：skill 首次执行 `context`/`detect` 时从 GitHub Releases 下载原生二进制到 `~/.impeccable/bin/<engine>`，并用 `scripts/engine-checksums.txt` 做 sha256 校验；离线环境下无法首次运行。遥测默认开启（只上报选中的设计方向），可用 `npx impeccable@latest telemetry off` 关闭。
 - **依赖项**：添加新库之前，请验证它们是否与静态导出环境兼容（不使用仅限 Node.js 的模块）。
 
 ## 6. 规则与限制
 - **Next.js 导出**：由于项目使用 `output: 'export'`，请勿使用 `getServerSideProps` 或 `API Routes`。
 - **Cursor/Copilot 规则**：`.cursor/rules/` 或 `.github/copilot-instructions.md` 中当前没有规则。
-- **验证**：在提交 PR 之前，始终运行 `npm run lint` 和 `npx tsc --noEmit`。
+- **验证**：在提交 PR 之前，始终运行 `npm run lint` 和 `npx tsc --noEmit`。涉及 UI 改动时可额外运行 `npx impeccable@latest detect components app`；skill 安装异常时用 `npx impeccable@latest doctor` 自检。
 
 ## 7. 智能体工作流程示例
 1. **分析**：阅读 `lib/locales` 以检查现有的键。
